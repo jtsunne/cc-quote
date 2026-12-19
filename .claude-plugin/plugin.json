@@ -1,0 +1,12 @@
+{
+  "name": "cc-quote",
+  "version": "0.1.0",
+  "description": "Quote selected text and compose inline replies directly in Claude Code.",
+  "author": {
+    "name": "Denys Miasnychenko",
+    "email": "denys@miasnychenko.com"
+  },
+  "homepage": "https://github.com/jtsunne/cc-quote",
+  "repository": "https://github.com/jtsunne/cc-quote",
+  "license": "MIT"
+}

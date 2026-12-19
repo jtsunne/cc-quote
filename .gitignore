@@ -1,0 +1,5 @@
+# Written by Claude Code when it loads the mod; holds machine-specific MCP tool types.
+.claude-plugin/types/
+node_modules/
+.DS_Store
+*.log

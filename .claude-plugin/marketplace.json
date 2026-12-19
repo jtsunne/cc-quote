@@ -1,0 +1,14 @@
+{
+  "name": "cc-quote",
+  "description": "Quote selected text and compose inline replies directly in Claude Code.",
+  "owner": {
+    "name": "Denys Miasnychenko",
+    "email": "denys@miasnychenko.com"
+  },
+  "plugins": [
+    {
+      "name": "cc-quote",
+      "source": "./"
+    }
+  ]
+}
