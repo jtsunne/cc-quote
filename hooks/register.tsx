@@ -31,6 +31,12 @@ function startPolling($: EngineInterface): void {
   poller = $.clock.every(POLL_MS, () => void poll($))
 }
 
+// `/clear` raises session.end and session.load but no new mod session.start,
+// so polling is also (re)started from session.load and from the first draw.
+function ensurePolling($: EngineInterface): void {
+  if (poller === undefined) startPolling($)
+}
+
 function hide($: EngineInterface): void {
   if (tracker.hide()) $.ui.invalidate('ui.render')
 }
@@ -75,6 +81,7 @@ export const register: Register = on => {
   // Clearing, resuming or rewinding the conversation drops a pending panel.
   on('session.load', ($, e, next) => {
     hide($)
+    ensurePolling($)
 
     return next(e)
   })
@@ -86,6 +93,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
+    ensurePolling($)
     const snapshot = tracker.current
     if (snapshot === undefined || e.props.hasSurvey) return next(e)
 

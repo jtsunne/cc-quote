@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.1.1
+
+### Fixed
+
+- The panel stopped appearing after `/clear`. `/clear` raises `session.end` and `session.load` but no new `session.start`, so polling stopped and never restarted. Polling now restarts on `session.load` and on the first draw of the panel.
+
+## 0.1.0
+
 ### Added
 
 - A contextual panel above the prompt that offers to quote the current mouse selection.

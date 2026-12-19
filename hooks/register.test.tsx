@@ -248,3 +248,34 @@ test('polls at a fixed interval and stops when the session ends', async ($, on) 
   await clock.advance(1_000)
   expect(state.polls).toBe(6)
 })
+
+test('polling resumes after /clear, which raises session.end and session.load but no session.start', async ($, on) => {
+  const { clock, state } = world(on)
+  on('session.end', () => ({ sessionId: 'old' }))
+  on('session.load', () => ({ skip: 'the test stands for the engine' }))
+  await $.session.start(START)
+  await $.session.end({ reason: 'clear', sessionId: 'old', resume: { id: 'old' } })
+  await $.session.load({ messages: [] })
+
+  state.selection = { text: 'after clear' }
+  await clock.advance(400)
+
+  const ui = await $.ui.mount(BAND)
+  await ui.press({ key: 'quote' })
+  await clock.settle()
+  expect(state.draft).toBe('> after clear\n\n')
+  await ui.unmount()
+})
+
+test('the first draw starts polling when no session event did', async ($, on) => {
+  const { clock, state } = world(on)
+  const first = await $.ui.mount(BAND)
+  await first.unmount()
+
+  state.selection = { text: 'no start event' }
+  await clock.advance(400)
+
+  const ui = await $.ui.mount(BAND)
+  expect((await ui.find({ type: 'Text', text: /chars/ }))?.text).toBe('❝ 14 chars')
+  await ui.unmount()
+})
