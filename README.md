@@ -106,8 +106,8 @@ Claude Code's own auto-copy of selections to the clipboard is a separate setting
 
 ```sh
 claude plugin validate .           # manifest and hooks module checks
-claude plugin test .               # runs hooks/*.test.ts(x); also writes API types
-npx -p typescript@5 tsc -p .       # strict type-check against those types
+claude plugin test .               # runs hooks/*.test.ts(x)
+npx -p typescript@5 tsc -p .       # strict type-check, see below
 ```
 
 Layout:
@@ -117,7 +117,7 @@ Layout:
 - `hooks/register.tsx`: the Claude Code integration (polling, the panel, the prompt)
 - `docs/feasibility.md`: what the Mod API offers and what was verified, with evidence
 
-The CI workflow runs the same three commands. None of them needs Claude credentials.
+`tsc` needs the API declarations in `.claude-plugin/types/`. Claude Code writes them there when an interactive session loads the mod (`claude --plugin-dir .`), and the folder is git-ignored. CI runs `validate` and `test`, which need no Claude credentials. It does not type-check.
 
 ## Testing
 

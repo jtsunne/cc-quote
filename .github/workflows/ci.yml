@@ -20,6 +20,6 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude --version
       - run: claude plugin validate .
-      # Also writes the API declarations to .claude-plugin/types/ for tsc.
+      # Type-checking needs .claude-plugin/types/, which only an interactive
+      # session writes when it loads the mod, so it runs locally, not here.
       - run: claude plugin test .
-      - run: npx -y -p typescript@5 tsc -p .
