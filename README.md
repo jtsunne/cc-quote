@@ -37,9 +37,31 @@ Why? We already use FluxCD.
 
 ## Requirements
 
-- Claude Code with Mod support. It was developed and tested on 2.1.353.
-- **Fullscreen mode.** Claude Code reports mouse selections to mods only in fullscreen. Enable it with `"tui": "fullscreen"` in `~/.claude/settings.json`. In any other mode the panel never appears.
+- Claude Code with Mod support (2.1.287 or later in the terminal). It was developed and tested on 2.1.353.
+- **Fullscreen mode.** Claude Code reports mouse selections to mods only in [fullscreen rendering](https://code.claude.com/docs/en/fullscreen). Enable it with `/tui fullscreen` or with `"tui": "fullscreen"` in `~/.claude/settings.json`. In any other mode the panel never appears.
 - A terminal with mouse reporting. No Nerd Font is needed.
+
+## Terminal compatibility
+
+cc-quote uses only the native Claude Code Mods API. It has no dependency on a specific terminal emulator or operating system.
+
+It should work in any terminal where Claude Code fullscreen mode and its mouse selection work.
+
+### Tested environments
+
+| Terminal | Platform | Status |
+| --- | --- | --- |
+| Rex | Linux | Verified |
+
+Other terminals are expected to work but have not been verified yet.
+
+Known limitations from the Claude Code documentation:
+
+- Fullscreen rendering is a [research preview](https://code.claude.com/docs/en/fullscreen#research-preview). It has been tested on common terminal emulators, but less common terminals or unusual configurations may show rendering issues.
+- Fullscreen rendering is not supported in iTerm2 `tmux -CC` sessions.
+- `CLAUDE_CODE_DISABLE_MOUSE=1` and `CLAUDE_CODE_DISABLE_MOUSE_CLICKS=1` turn off mouse selection in Claude Code, so the panel never appears.
+
+Compatibility reports are welcome. If you have tested cc-quote in another terminal, please [open an issue](https://github.com/jtsunne/cc-quote/issues) with the terminal name and version, the operating system and the Claude Code version.
 
 ## Installation
 
@@ -140,7 +162,6 @@ To check the real terminal behavior by hand:
 - The API keeps returning the last selection after its highlight is gone. If you select exactly the same text again without the poll seeing any other value in between (rare when dragging), the panel does not reappear.
 - Selections over 50,000 characters are shown as too large and cannot be quoted.
 - Pausing mid-drag for about 300 ms shows the panel for the partial selection. It updates when you finish.
-- Tested in the Rex terminal only. Other terminals are untested.
 
 ## Troubleshooting
 
