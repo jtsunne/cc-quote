@@ -140,7 +140,7 @@ To check the real terminal behavior by hand:
 - The API keeps returning the last selection after its highlight is gone. If you select exactly the same text again without the poll seeing any other value in between (rare when dragging), the panel does not reappear.
 - Selections over 50,000 characters are shown as too large and cannot be quoted.
 - Pausing mid-drag for about 300 ms shows the panel for the partial selection. It updates when you finish.
-- Tested on Linux in Rex only. macOS and other terminals are untested.
+- Tested in the Rex terminal only. Other terminals are untested.
 
 ## Troubleshooting
 

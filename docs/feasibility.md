@@ -28,11 +28,11 @@ Sources:
 | Caret | `fill` puts the caret at the end for `append`; `cursor` is optional | VERIFIED: Live: typed text landed after the blank line | | Default caret |
 | Focus back to the prompt | No API for it. `$.ui.focus` targets only `Pane`/`AbovePrompt` elements | VERIFIED: Types. Live: typing after Quote went to the prompt | | Nothing to do |
 | Non-text draft content | Pasted-text chips and images are not described in `PromptBox` | VERIFIED: Live, a `[Pasted text #1 +30 lines]` chip stayed a chip after a quote was appended. UNVERIFIED: whether it still expands on submit, and images | Not tested with images | Append mode, so the plugin never rewrites existing content |
-| Cleanup | `every` timers stop on module reload; `session.end` | VERIFIED: Types, Kit | | Cancel the timer in `session.end` |
+| Cleanup and `/clear` | `every` timers stop on module reload; `/clear` raises `session.end` and `session.load` but no new `session.start` | VERIFIED: Types, Kit, Live debug log (0.1.0 stopped polling after `/clear`) | | Cancel the timer in `session.end`, restart it in `session.load` and on the first panel draw |
 | Idle cost | | VERIFIED: Live, 60 s idle: 0.26 CPU-s with the plugin, 0.11 CPU-s in a session without it | | Acceptable |
 
 ## Not possible or not verified
 
-- UNVERIFIED: macOS and terminals other than Rex on Linux.
-- UNVERIFIED: real hand-held mouse input. Testing used synthetic SGR reports sent into the pane, so the terminal's own mouse handling was bypassed.
+- VERIFIED (reported by the user, and confirmed by the debug log of one session): real mouse selection in Rex works. Automated live checks used synthetic SGR mouse reports.
+- UNVERIFIED: terminals other than Rex.
 - A selection made within about 300 ms after the panel appears is taken for the layout shift and ignored. HYPOTHESIS: a selection made inside the prompt box is offered too, because it carries no `requestId` (the same as a multi-row transcript selection). Not tested.
